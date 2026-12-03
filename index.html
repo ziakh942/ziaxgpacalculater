@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Primary Meta Tags -->
+    <title>Advanced GPA Engine & AI Advisor | By Zia ul Islam</title>
+    <meta name="title" content="Advanced GPA Engine & AI Advisor | By Zia ul Islam">
+    <meta name="description" content="Calculate your semester grades, predict future CGPA, and track university degree progress with this smart AI-powered GPA calculator built by Zia ul Islam.">
+    <meta name="keywords" content="GPA calculator, CGPA calculator, NUML GPA calculator, university grade calculator, AI GPA predictor, student degree progress, Zia ul Islam, web development">
+    <meta name="author" content="Zia ul Islam">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#030407">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourwebsite.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23030407'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%2300f0ff' font-family='Arial, sans-serif' font-weight='700'%3EZ%3C/text%3E%3C/svg%3E">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/">
+    <meta property="og:title" content="Advanced GPA Engine & AI Advisor | By Zia ul Islam">
+    <meta property="og:description" content="Calculate your semester grades, predict future CGPA, and track degree progress with this smart AI-powered GPA calculator.">
+    <meta property="og:image" content="IMG_0684.JPG.webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourwebsite.com/">
+    <meta property="twitter:title" content="Advanced GPA Engine & AI Advisor | By Zia ul Islam">
+    <meta property="twitter:description" content="Calculate your semester grades, predict future CGPA, and track degree progress with this smart AI-powered GPA calculator.">
+    <meta property="twitter:image" content="IMG_0684.JPG.webp">
+
+    <!-- JSON-LD Structured Data for Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GPA Engine & AI Advisor",
+      "author": {
+        "@type": "Person",
+        "name": "Zia ul Islam",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "National University of Modern Languages (NUML)"
+        }
+      },
+      "description": "An advanced AI-powered GPA and CGPA calculator that tracks degree progress and predicts future academic performance for university students.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "ur", "ps"],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <style>
+        :root {
+            --bg-base: #030407; --glass-bg: rgba(12, 14, 22, 0.75); --glass-border: rgba(255, 255, 255, 0.08);
+            --accent: #00f0ff; --accent-glow: rgba(0, 240, 255, 0.4); --accent-secondary: #7000ff;
+            --text-main: #ffffff; --text-muted: #8b95a5; --danger: #ff2a5f; --success: #00ffaa; --warning: #ffb800;
+            --surface-1: rgba(0, 0, 0, 0.6); --surface-2: rgba(255, 255, 255, 0.02); --surface-3: rgba(255, 255, 255, 0.05);
+            --input-bg: rgba(0, 0, 0, 0.5); --overlay-bg: rgba(0, 0, 0, 0.8);
+            --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        :root[data-theme="light"] {
+            --bg-base: #eef1f8; --glass-bg: rgba(255, 255, 255, 0.75); --glass-border: rgba(15, 23, 42, 0.1);
+            --accent: #0090a8; --accent-glow: rgba(0, 144, 168, 0.3); --accent-secondary: #6d28d9;
+            --text-main: #12151d; --text-muted: #55606f; --danger: #d0114a; --success: #007a54; --warning: #a35c00;
+            --surface-1: rgba(255, 255, 255, 0.65); --surface-2: rgba(15, 23, 42, 0.03); --surface-3: rgba(15, 23, 42, 0.07);
+            --input-bg: rgba(255, 255, 255, 0.85); --overlay-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif; background-color: var(--bg-base); color: var(--text-main);
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 40px 20px; overflow-x: hidden;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        body[data-lang="ur"] { font-family: 'Noto Nastaliq Urdu', serif; line-height: 1.8; }
+        body[data-lang="ps"] { font-family: 'Noto Sans Arabic', sans-serif; line-height: 1.6; }
+
+        .skip-link { position: absolute; left: -999px; top: auto; background: var(--accent); color: #000; padding: 10px 16px; border-radius: 8px; z-index: 2000; font-weight: 700; }
+        .skip-link:focus { left: 20px; top: 20px; }
+
+        /* Hardware Accelerated Background */
+        .bg-mesh {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: radial-gradient(circle at 10% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 100%, rgba(112, 0, 255, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(255, 42, 95, 0.03) 0%, transparent 60%);
+            animation: none;
+        }
+        :root[data-theme="light"] .bg-mesh { opacity: 0.5; }
+
+        @keyframes breathe { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
+
+        .top-controls { width: 100%; max-width: 1000px; display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .theme-toggle { width: 40px; height: 40px; border-radius: 50%; background: var(--overlay-bg); border: 1px solid var(--glass-border); color: var(--text-main); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease; }
+        .theme-toggle:hover { transform: scale(1.08); border-color: var(--accent); }
+        .lang-toggle { display: flex; background: var(--overlay-bg); border: 1px solid var(--glass-border); border-radius: 30px; overflow: hidden; }
+        .lang-btn { padding: 8px 20px; background: transparent; color: var(--text-muted); border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; font-family: 'Inter', sans-serif; transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease; }
+        .lang-btn.active { background: rgba(0, 240, 255, 0.15); color: var(--accent); }
+        .gear-toggle { width: 40px; height: 40px; border-radius: 50%; background: var(--overlay-bg); border: 1px solid var(--glass-border); color: var(--text-main); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease; }
+        .gear-toggle:hover { transform: scale(1.08) rotate(45deg); border-color: var(--accent); }
+
+        /* --- Grading Scale Modal --- */
+        .grading-modal-box { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 25px; max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+        .grading-modal-box h2 { font-size: 1.1rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+        .grading-hint { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 18px; line-height: 1.5; }
+        .preset-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+        .preset-row select { flex: 1; }
+        .band-table { border: 1px solid var(--glass-border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+        .band-header, .band-row { display: grid; grid-template-columns: 1fr 1fr 0.9fr 0.9fr auto; gap: 8px; padding: 8px 10px; align-items: center; }
+        .band-header { background: var(--surface-3); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+        .band-row { border-top: 1px solid var(--glass-border); }
+        .band-row input { padding: 8px 10px; font-size: 0.85rem; }
+        .band-row .band-remove { background: transparent; border: none; color: var(--danger); padding: 6px; font-size: 0.95rem; cursor: pointer; border-radius: 8px; }
+        .band-row .band-remove:hover { background: rgba(255, 42, 95, 0.12); }
+        .linear-note { background: var(--surface-2); border: 1px dashed var(--glass-border); border-radius: 12px; padding: 16px; color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-bottom: 14px; }
+        .grading-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+        .grading-actions button { flex: 1 1 140px; }
+        @media (max-width: 600px) {
+            .band-header, .band-row { grid-template-columns: 1fr 1fr 0.8fr 0.8fr auto; gap: 5px; }
+            .band-row input { padding: 6px; font-size: 0.78rem; }
+        }
+
+        .container { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 45px; width: 100%; max-width: 1000px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+
+        .profile-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
+        .profile-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); box-shadow: 0 0 20px var(--accent-glow); margin-bottom: 15px; }
+        h1 { text-align: center; font-weight: 300; text-transform: uppercase; font-size: 1.8rem; margin-bottom: 5px; }
+        h1 span { color: var(--accent); font-weight: 700; }
+        .credentials { color: var(--accent); font-size: 0.85rem; text-transform: uppercase; background: rgba(0, 240, 255, 0.05); padding: 5px 15px; border-radius: 20px; border: 1px solid rgba(0, 240, 255, 0.2); }
+
+        .semester-block { background: var(--surface-1); border: 1px solid var(--glass-border); border-radius: 16px; padding: 20px; margin-bottom: 25px; position: relative; }
+        .semester-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; margin-bottom: 15px; gap: 10px; flex-wrap: wrap; }
+        .semester-header h2 { font-size: 1.1rem; font-weight: 600; color: var(--text-main); }
+
+        /* Individual Semester Performance Display Badges */
+        .sem-sgpa-badge { font-size: 0.8rem; font-weight: 700; font-family: 'Inter', sans-serif; background: rgba(255,255,255,0.03); color: var(--text-muted); padding: 4px 12px; border-radius: 20px; border: 1px solid var(--glass-border); transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease; margin-inline-start: auto; }
+        .sem-sgpa-badge.active { background: rgba(0, 240, 255, 0.08); color: var(--accent); border-color: rgba(0, 240, 255, 0.3); box-shadow: 0 0 12px rgba(0, 240, 255, 0.15); }
+        .sem-sgpa-badge.badge-warn { background: rgba(255, 184, 0, 0.1); color: var(--warning); border-color: rgba(255, 184, 0, 0.3); }
+        .sem-sgpa-badge.badge-danger { background: rgba(255, 42, 95, 0.1); color: var(--danger); border-color: rgba(255, 42, 95, 0.3); }
+
+        .sem-actions { display: flex; align-items: center; gap: 2px; }
+        .btn-icon { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; padding: 6px 9px; border-radius: 8px; transition: 0.2s; line-height: 1; }
+        .btn-icon:hover { color: var(--accent); background: rgba(0, 240, 255, 0.08); }
+        .btn-icon:disabled { opacity: 0.25; cursor: not-allowed; }
+        .btn-icon:disabled:hover { color: var(--text-muted); background: transparent; }
+
+        .btn-delete-sem { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.1rem; transition: 0.3s; padding: 6px 9px; border-radius: 8px; }
+        .btn-delete-sem:hover { color: var(--danger); background: rgba(255, 42, 95, 0.1); }
+
+        .course-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap: 15px; align-items: center; background: var(--surface-2); padding: 12px; border-radius: 12px; margin-bottom: 10px; border: 1px solid transparent; transition: border 0.2s; }
+        .course-row:focus-within { border-color: rgba(0, 240, 255, 0.3); background: rgba(0, 240, 255, 0.03); }
+        input, select { background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-main); padding: 12px 16px; border-radius: 10px; outline: none; width: 100%; font-family: inherit; transition: border 0.2s; }
+        input:focus, select:focus { border-color: var(--accent); }
+        select { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 14px center; background-size: 16px; cursor: pointer; }
+        body[dir="rtl"] select { background-position: left 14px center; }
+        select option { background: var(--bg-base); color: var(--text-main); }
+
+        button { padding: 14px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease; border: none; font-family: inherit; }
+        button:active { transform: scale(0.97); }
+        .btn-add-course { background: transparent; color: var(--text-muted); border: 1px dashed var(--text-muted); width: 100%; margin-top: 10px; }
+        .btn-add-course:hover { color: var(--accent); border-color: var(--accent); background: rgba(0, 240, 255, 0.05); }
+        .btn-remove { background: transparent; color: var(--danger); font-size: 1.2rem; padding: 10px; }
+        .btn-remove:hover { background: rgba(255, 42, 95, 0.15); border-radius: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #00f0ff, #0066ff); color: #000; width: 100%; font-size: 1.1rem; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3); margin-top: 10px; }
+        .btn-primary:hover { box-shadow: 0 0 30px rgba(0, 240, 255, 0.6); transform: translateY(-2px); }
+        .btn-group-main { display: flex; gap: 15px; margin-top: 20px; }
+        .btn-outline { background: transparent; border: 1px solid var(--glass-border); color: var(--text-main); flex: 1; }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* --- DASHBOARD STYLES --- */
+        .dashboard { display: none; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--glass-border); }
+        .card { background: var(--surface-1); border: 1px solid var(--glass-border); border-radius: 16px; padding: 25px; margin-bottom: 20px; }
+        .card h2 { text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: var(--accent); font-size: 0.95rem; }
+        body[dir="rtl"] .card h2 { letter-spacing: 0; }
+
+        .adv-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .adv-stat { background: var(--surface-2); border: 1px solid var(--glass-border); padding: 15px; border-radius: 12px; text-align: center; }
+        .adv-stat .val { font-size: 1.8rem; font-weight: 700; color: var(--text-main); font-family: 'Inter', sans-serif; }
+        .adv-stat .lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-top: 5px; }
+
+        .prog-container { width: 100%; background: var(--surface-3); height: 12px; border-radius: 6px; overflow: hidden; margin-top: 10px; }
+        .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent-secondary), var(--accent)); transition: width 1s ease-out; width: 0%; }
+
+        .degree-target-input { width: 55px; background: var(--input-bg); border: 1px solid var(--accent); color: var(--accent); border-radius: 5px; text-align: center; font-size: 0.85rem; padding: 3px; margin: 0 5px; font-weight: 700; font-family: 'Inter', sans-serif; outline: none; }
+
+        .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .canvas-container { position: relative; height: 300px; width: 100%; }
+
+        .ai-assistant-card { background: linear-gradient(180deg, rgba(112,0,255,0.05) 0%, rgba(0,0,0,0.5) 100%); border-color: rgba(112, 0, 255, 0.3); }
+        .ai-insights-box { max-height: 280px; overflow-y: auto; padding-right: 5px; margin-bottom: 5px;}
+        .ai-insights-box::-webkit-scrollbar { width: 6px; }
+        .ai-insights-box::-webkit-scrollbar-thumb { background: rgba(112,0,255,0.5); border-radius: 10px; }
+
+        .ai-insights-list { list-style: none; padding: 0; margin: 0; }
+        .ai-insights-list li { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.5; position: relative; background: var(--surface-2); padding: 12px 12px 12px 35px; border-radius: 8px; border-left: 3px solid var(--accent-secondary); }
+        body[dir="rtl"] .ai-insights-list li { padding-left: 12px; padding-right: 35px; border-left: none; border-right: 3px solid var(--accent-secondary); }
+        .ai-insights-list li::before { content: "✨"; position: absolute; left: 10px; top: 12px; font-size: 1.1rem; }
+        body[dir="rtl"] .ai-insights-list li::before { left: auto; right: 10px; }
+        .ai-highlight { color: var(--accent); font-weight: 700; } .ai-danger { color: var(--danger); font-weight: 700; }
+
+        /* --- Toast Notifications --- */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1100; display: flex; flex-direction: column; gap: 10px; max-width: 90vw; }
+        body[dir="rtl"] .toast-container { right: auto; left: 20px; }
+        .toast { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 10px; padding: 12px 18px; color: var(--text-main); font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0,0,0,0.4); opacity: 0; transform: translateY(10px); transition: all 0.3s ease; border-left: 4px solid var(--accent); max-width: 320px; }
+        body[dir="rtl"] .toast { border-left: none; border-right: 4px solid var(--accent); }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast-success { border-left-color: var(--success); } body[dir="rtl"] .toast-success { border-right-color: var(--success); }
+        .toast-error { border-left-color: var(--danger); } body[dir="rtl"] .toast-error { border-right-color: var(--danger); }
+
+        /* --- Confirm Modal --- */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 1200; padding: 20px; }
+        .modal-box { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 25px; max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .modal-box p { margin-bottom: 20px; font-size: 1rem; line-height: 1.5; color: var(--text-main); }
+        .modal-actions { display: flex; gap: 12px; }
+        .modal-actions button { flex: 1; margin-top: 0; }
+
+        /* --- Scroll to Top --- */
+        .scroll-top-btn { position: fixed; bottom: 24px; left: 24px; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #000; border: none; font-size: 1.3rem; cursor: pointer; box-shadow: 0 5px 20px var(--accent-glow); z-index: 900; display: none; align-items: center; justify-content: center; transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease; }
+        body[dir="rtl"] .scroll-top-btn { left: auto; right: 24px; }
+        .scroll-top-btn:hover { transform: translateY(-4px); }
+
+        /* --- ADVANCED RESPONSIVE DESIGN BREAKPOINTS --- */
+        @media (max-width: 768px) {
+            .chart-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 20px 12px; }
+            .container { padding: 25px 16px; border-radius: 16px; }
+            h1 { font-size: 1.45rem; }
+            .course-row { grid-template-columns: 1fr 1fr auto; gap: 10px; padding: 10px; }
+            .course-row .c-name { grid-column: span 3; }
+            input, select { padding: 10px 12px; }
+            .btn-group-main { flex-direction: column; gap: 10px; }
+            .card div[style*="display: flex"] { flex-direction: column !important; gap: 10px !important; }
+            .semester-header { flex-wrap: wrap; }
+            .sem-sgpa-badge { order: 3; width: 100%; text-align: center; margin-top: 5px; }
+            .sem-actions { order: 4; width: 100%; justify-content: center; }
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        @media (max-width: 600px) {
+            .top-controls { gap: 8px; }
+            .lang-btn { padding: 8px 13px; }
+            .adv-stat .val { font-size: 1.45rem; }
+            .card { padding: 18px; }
+            .canvas-container { height: 240px; }
+        }
+
+        /* --- PRINT / PDF EXPORT --- */
+        @media print {
+            body { background: #fff !important; color: #000 !important; padding: 0; }
+            .bg-mesh, .top-controls, #semesters-container, .btn-group-main, .no-print, .toast-container, .modal-overlay, .scroll-top-btn, .skip-link { display: none !important; }
+            .container { box-shadow: none; border: none; background: #fff; backdrop-filter: none; padding: 0; max-width: 100%; }
+            .card { border: 1px solid #ccc; background: #fff; box-shadow: none; break-inside: avoid; }
+            h1, .card h2, .adv-stat .val, .adv-stat .lbl, .ai-insights-list li, #smartSuggestion, .credentials { color: #000 !important; }
+            .ai-insights-list li { background: #f5f5f5; border-left-color: #666; }
+            canvas { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#app-container" class="skip-link">Skip to content</a>
+<div class="bg-mesh"></div>
+
+<header class="top-controls">
+    <button class="gear-toggle" id="gradingGearBtn" onclick="openGradingSettings()" aria-label="Grading scale settings" title="Grading Scale">⚙️</button>
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle light and dark theme">🌙</button>
+    <div class="lang-toggle" aria-label="Language Selection">
+        <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" id="btn-ur" onclick="setLanguage('ur')">اردو</button>
+        <button class="lang-btn" id="btn-ps" onclick="setLanguage('ps')">پښتو</button>
+    </div>
+</header>
+
+<main class="container" id="app-container">
+
+    <div class="profile-section">
+        <img src="IMG_0684.JPG.webp" alt="Zia ul Islam - NUML Computer Science Student" class="profile-img" onerror="this.src='https://via.placeholder.com/100/030407/00f0ff?text=ZIA'">
+        <h1><span data-i18n="titlePrefix">GPA Calc by</span> <span>Zia ul Islam</span></h1>
+        <div class="credentials" data-i18n="credentials">NUML • Computer Science</div>
+    </div>
+
+    <section id="semesters-container" aria-label="Semester Data Entry"></section>
+
+    <div class="btn-group-main">
+        <button class="btn-outline" onclick="addSemester()" data-i18n="btnAddSem" style="border-color: var(--text-muted); color: var(--text-muted);">+ Add Semester</button>
+        <button class="btn-outline" onclick="clearData()" data-i18n="btnReset" style="border-color: rgba(255,42,95,0.4); color: var(--danger);">Clear Data</button>
+    </div>
+
+    <button class="btn-primary" id="mainAnalyzeBtn" onclick="calculateEngine()" data-i18n="btnAnalyzeAll">Check Full Result</button>
+
+    <section class="dashboard" id="dashboard" aria-label="Performance Dashboard">
+
+        <article class="card">
+            <h2 data-i18n="lblCoreStats">Overall Result Summary</h2>
+            <div class="adv-stats-grid">
+                <div class="adv-stat"><div class="val" id="statCGPA" style="color:var(--accent);">0.00</div><div class="lbl" data-i18n="lblCGPA">CGPA</div></div>
+                <div class="adv-stat"><div class="val" id="statHigh">0.00</div><div class="lbl" data-i18n="lblHigh">Highest SGPA</div></div>
+                <div class="adv-stat"><div class="val" id="statLow">0.00</div><div class="lbl" data-i18n="lblLow">Lowest SGPA</div></div>
+                <div class="adv-stat"><div class="val" id="statAvg">0.00</div><div class="lbl" data-i18n="lblAvg">Average SGPA</div></div>
+            </div>
+            <div class="adv-stats-grid">
+                <div class="adv-stat"><div class="val" id="credAttempt">0</div><div class="lbl" data-i18n="lblAttempt">Total Credits</div></div>
+                <div class="adv-stat"><div class="val" id="credPass" style="color:var(--success);">0</div><div class="lbl" data-i18n="lblPass">Passed</div></div>
+                <div class="adv-stat"><div class="val" id="credFail" style="color:var(--danger);">0</div><div class="lbl" data-i18n="lblFail">Failed</div></div>
+                <div class="adv-stat"><div class="val" id="credRem">130</div><div class="lbl" data-i18n="lblRem">Remaining</div></div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--text-muted); text-transform:uppercase;">
+                    <span>
+                        <span data-i18n="lblGradProg">Degree Progress</span>
+                        (<input type="number" id="degreeTotalCredits" class="degree-target-input no-print" value="130" onchange="calculateEngine(true)" aria-label="Total Degree Credits">)
+                    </span>
+                    <span id="gradPerc" style="color:var(--text-main); font-weight:700;">0%</span>
+                </div>
+                <div class="prog-container"><div class="prog-fill" id="gradBar"></div></div>
+            </div>
+        </article>
+
+        <div class="chart-grid-2">
+            <article class="card">
+                <h2 data-i18n="trendTitle">GPA Graph / Trend</h2>
+                <div class="canvas-container"><canvas id="trendChart"></canvas></div>
+            </article>
+            <article class="card">
+                <h2 data-i18n="distTitle">Grade Distribution</h2>
+                <div class="canvas-container"><canvas id="distChart"></canvas></div>
+            </article>
+        </div>
+
+        <div class="chart-grid-2">
+            <article class="card ai-assistant-card">
+                <h2 data-i18n="aiTitle">🧠 Predictive AI Advisor</h2>
+                <div class="ai-insights-box">
+                    <ul class="ai-insights-list" id="aiInsightsBox" aria-live="polite"></ul>
+                </div>
+            </article>
+
+            <article class="card" style="background: rgba(0, 240, 255, 0.05); border-color: rgba(0, 240, 255, 0.2);">
+                <h2 data-i18n="targetTitle" style="color: var(--accent);">Target Calculator</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <input type="number" id="targetGPA" placeholder="Target CGPA (0–4)" step="0.01" min="0" max="4" aria-label="Target CGPA">
+                    <input type="number" id="futureCredits" placeholder="Future Credits" min="1" step="1" aria-label="Future Credits">
+                </div>
+                <button class="btn-outline" style="width: 100%; border-color: var(--accent); color: var(--text-main);" onclick="calculateTarget()" data-i18n="btnTarget">Check Target</button>
+                <div id="smartSuggestion" style="font-size: 0.9rem; margin-top: 15px; color: var(--text-muted);" data-i18n="targetHint">Enter your goals to get smart advice.</div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalMessage">
+    <div class="modal-box">
+        <p id="modalMessage"></p>
+        <div class="modal-actions">
+            <button class="btn-outline" id="modalCancel">Cancel</button>
+            <button class="btn-primary" id="modalConfirm">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="gradingModalOverlay" role="dialog" aria-modal="true" aria-labelledby="gradingModalTitle">
+    <div class="grading-modal-box">
+        <h2 id="gradingModalTitle" data-i18n="gradingTitle">Grading Scale</h2>
+        <p class="grading-hint" data-i18n="gradingHint">Pick your university's marks-to-GPA scale, or build your own. This only changes how new grade choices are labeled — grades you've already picked won't change.</p>
+
+        <div class="preset-row">
+            <label for="gradingPresetSelect" data-i18n="presetLabel" style="font-size:0.85rem; color:var(--text-muted); white-space:nowrap;">Preset</label>
+            <select id="gradingPresetSelect" onchange="onGradingPresetChange(this.value)" aria-label="Grading scale preset">
+                <option value="linear" data-i18n="presetLinear">Linear (Marks-based, default)</option>
+                <option value="hec" data-i18n="presetHec">HEC Standard (4.0 scale)</option>
+                <option value="simple" data-i18n="presetSimple">Simple 4-Tier</option>
+                <option value="custom" data-i18n="presetCustom">Custom</option>
+            </select>
+        </div>
+
+        <div id="linearNote" class="linear-note" data-i18n="linearNote">This preset mirrors most Pakistani universities' per-mark formula: below 50% = 0.0, 50%–79% scales linearly from 1.0 to 3.9 in 0.1 steps, 80%+ = 4.0. Switch to another preset to use letter-grade bands instead.</div>
+
+        <div id="bandTableWrap" style="display:none;">
+            <div class="band-table">
+                <div class="band-header">
+                    <span data-i18n="colMin">Min %</span><span data-i18n="colMax">Max %</span><span data-i18n="colLetter">Letter</span><span data-i18n="colGP">GPA</span><span></span>
+                </div>
+                <div id="bandRows"></div>
+            </div>
+            <button type="button" class="btn-add-course" onclick="addBandRow()" data-i18n="btnAddBand" style="margin-bottom:14px;">+ Add Band</button>
+        </div>
+
+        <div class="grading-actions">
+            <button class="btn-outline" onclick="closeGradingSettings()" data-i18n="btnCancel">Cancel</button>
+            <button class="btn-outline" onclick="resetGradingToDefault()" data-i18n="btnResetScale" style="border-color: rgba(255,42,95,0.4); color: var(--danger);">Reset to Default</button>
+            <button class="btn-primary" onclick="saveGradingSettings()" data-i18n="btnSaveScale" style="margin-top:0;">Save Scale</button>
+        </div>
+    </div>
+</div>
+
+<button id="scrollTopBtn" class="scroll-top-btn no-print" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<script>
+    const dict = {
+        en: {
+            titlePrefix: "GPA Calc by", credentials: "NUML • Computer Science Student",
+            btnAddSem: "+ Add Semester", btnReset: "Clear Data", btnAnalyzeAll: "Check Full Result",
+            lblCoreStats: "Overall Result Summary", lblCGPA: "CGPA", lblHigh: "Highest SGPA", lblLow: "Lowest SGPA", lblAvg: "Average SGPA",
+            lblAttempt: "Total Credits", lblPass: "Passed", lblFail: "Failed", lblRem: "Remaining", lblGradProg: "Degree Progress",
+            trendTitle: "GPA Graph / Trend", distTitle: "Grade Distribution",
+            targetTitle: "Target Calculator", targetHint: "Enter your goals to get smart advice.", btnTarget: "Check Target",
+            semTitle: "Semester", btnAddCourse: "+ Add Subject", lblSGPA: "SGPA",
+            placeholderCourse: "Subject Name (e.g., OOP)", gradeSelect: "Select Grade", creditSelect: "Credit Hours", marksUnit: "Marks", marksLessThan50: "Marks < 50", marks80Plus: "Marks >= 80",
+            alertEmpty: "Please enter data in at least one subject.", alertReset: "Do you want to clear all data?", alertResetSem: "Delete this entire semester?",
+            tgtErr: "Please enter Target CGPA and Credits.", tgtImp: "⚠️ Impossible. You need more than 4.0 SGPA.", tgtSafe: "✅ You're safe! Even if you fail, CGPA won't drop below target.", tgtReq: "🧠 Strategy: You need an average SGPA of",
+
+            aiTitle: "🧠 Predictive AI Advisor", aiNoData: "Add more subjects/semesters to unlock AI predictions.",
+            aiDrop: "📉 **Performance Drop:** Your SGPA <span class='ai-danger'>dropped by {x}</span> this semester. Time to refocus.",
+            aiRise: "📈 **Performance Rise:** Great job! Your SGPA <span class='ai-highlight'>improved by {x}</span>.",
+            aiPatUp: "🚀 **Pattern:** You have a consistent upward trend over your last 3 semesters. Keep it up!",
+            aiPatDown: "⚠️ **Risk (Pattern):** Consecutive decline in performance detected. Review your study habits.",
+            aiRiskCgpa: "🚨 **High Risk:** Your CGPA is critically low (< 2.0). Immediate academic intervention recommended.",
+            aiRiskFail: "⚠️ **Risk:** You have <span class='ai-danger'>{n} failed subject(s)</span>. Prioritize retaking these.",
+            aiWeakest: "🎯 **Weak Point:** Your weakest subject is <span class='ai-danger'>'{subj}'</span> (Grade: {grade}).",
+            aiImprove: "💡 **Recommendation:** Scoring a 4.0 in '{subj}' would boost your overall CGPA to <span class='ai-highlight'>{newCgpa}</span>.",
+            aiPredict: "🔮 **Prediction:** At your current pace, your Future CGPA next semester will be ~<span class='ai-highlight'>{x}</span>.",
+            aiHonorsHigh: "🎖️ **Honors:** Outstanding! You have a high probability of graduating with High Honors/Gold Medal.",
+            aiHonorsGood: "🎖️ **Honors:** You have a solid chance of graduating with Academic Honors.",
+            aiDiffHigh: "🔥 **Difficulty Warning:** You are taking a heavy load ({c}+ credits). Manage your time carefully.",
+            aiStudy: "⏱️ **Study Routine:** For your latest semester, dedicate <span class='ai-highlight'>{min}-{max} hours/week</span> to self-study.",
+            aiGrad: "🎓 **Expected Graduation:** At your current pace, expect to complete your degree in <span class='ai-highlight'>{x} more semester(s)</span>.",
+            btnCancel: "Cancel", btnConfirm: "Confirm", btnMoveUp: "Move Up", btnMoveDown: "Move Down", btnDuplicate: "Duplicate Semester",
+
+            gradingTitle: "Grading Scale", gradingHint: "Pick your university's marks-to-GPA scale, or build your own. This only changes how new grade choices are labeled — grades you've already picked won't change.",
+            presetLabel: "Preset", presetLinear: "Linear (Marks-based, default)", presetHec: "HEC Standard (4.0 scale)", presetSimple: "Simple 4-Tier", presetCustom: "Custom",
+            linearNote: "This preset mirrors most Pakistani universities' per-mark formula: below 50% = 0.0, 50%–79% scales linearly from 1.0 to 3.9 in 0.1 steps, 80%+ = 4.0. Switch to another preset to use letter-grade bands instead.",
+            colMin: "Min %", colMax: "Max %", colLetter: "Letter", colGP: "GPA",
+            btnAddBand: "+ Add Band", btnResetScale: "Reset to Default", btnSaveScale: "Save Scale",
+            toastScaleSaved: "Grading scale saved.", toastScaleInvalid: "Please check your bands — each needs a valid min/max % and a GPA between 0.0 and 4.0.", toastScaleReset: "Grading scale reset to default."
+        },
+        ur: {
+            titlePrefix: "جی پی اے کیلکولیٹر از", credentials: "نمل • طالبِ علم کمپیوٹر سائنس",
+            btnAddSem: "+ نیا سیمسٹر بنائیں", btnReset: "سارا ڈیٹا ڈیلیٹ کریں", btnAnalyzeAll: "مکمل رزلٹ چیک کریں",
+            lblCoreStats: "رزلٹ کی مکمل سمری", lblCGPA: "CGPA", lblHigh: "سب سے زیادہ SGPA", lblLow: "سب سے کم SGPA", lblAvg: "اوسط SGPA",
+            lblAttempt: "کل کریڈٹس", lblPass: "پاس", lblFail: "فیل", lblRem: "باقی", lblGradProg: "ڈگری پروگریس",
+            trendTitle: "جی پی اے کا گراف", distTitle: "گریڈز کی تقسیم",
+            targetTitle: "ٹارگٹ کیلکولیٹر", targetHint: "اپنا ٹارگٹ لکھیں تاکہ ہم آپ کو مشورہ دے سکیں۔", btnTarget: "اپنا ٹارگٹ چیک کریں",
+            semTitle: "سیمسٹر", btnAddCourse: "+ ایک اور مضمون", lblSGPA: "ایس جی پی اے",
+            placeholderCourse: "مضمون کا نام (مثلاً OOP)", gradeSelect: "گریڈ منتخب کریں", creditSelect: "کریڈٹ آورز", marksUnit: "مارکس", marksLessThan50: "50 مارکس سے کم", marks80Plus: "80 مارکس یا زیادہ",
+            alertEmpty: "براہ کرم کم از کم ایک مضمون کا ڈیٹا ڈالیں۔", alertReset: "کیا آپ واقعی سارا ڈیٹا ڈیلیٹ کرنا چاہتے ہیں؟", alertResetSem: "کیا آپ واقعی یہ سیمسٹر ڈیلیٹ کرنا چاہتے ہیں؟",
+            tgtErr: "پہلے اپنا ٹارگٹ جی پی اے اور کریڈٹ آورز لکھیں۔", tgtImp: "⚠️ ناممکن! آپ کو 4.0 سے زیادہ SGPA چاہیے جو ہو نہیں سکتا۔", tgtSafe: "✅ ٹینشن فری! اگر آپ فیل بھی ہو جائیں تو CGPA آپ کے ٹارگٹ سے نیچے نہیں گرے گا۔", tgtReq: "🧠 مشورہ: آپ کو اتنے SGPA کی ضرورت ہے:",
+
+            aiTitle: "🧠 سمارٹ اے آئی اسسٹنٹ", aiNoData: "اے آئی سے ایڈوانسڈ مشورہ لینے کے لیے مزید مضامین کا ڈیٹا ڈالیں۔",
+            aiDrop: "📉 **الرٹ:** آپ کا SGPA پچھلے سیمسٹر سے <span class='ai-danger'>{x} گر گیا ہے</span>۔ پڑھائی پر توجہ دیں!",
+            aiRise: "📈 **بہترین:** زبردست! آپ کا SGPA پچھلے سیمسٹر سے <span class='ai-highlight'>{x} بہتر ہوا ہے</span>۔",
+            aiPatUp: "🚀 **پیٹرن:** آپ کی کارکردگی پچھلے 3 سیمسٹرز سے مسلسل بہتر ہو رہی ہے۔ گڈ جاب!",
+            aiPatDown: "⚠️ **رسک (پیٹرن):** آپ کے گریڈز مسلسل گر رہے ہیں۔ اپنے پڑھنے کے طریقے پر غور کریں۔",
+            aiRiskCgpa: "🚨 **ہائی رسک:** آپ کا CGPA 2.0 سے کم ہے۔ فوری محنت کی ضرورت ورنہ وارننگ آ سکتی ہے۔",
+            aiRiskFail: "⚠️ **رسک:** آپ کے <span class='ai-danger'>{n} مضامین فیل ہیں</span>۔ پہلے ان کو کلیئر کریں۔",
+            aiWeakest: "🎯 **کمزور مضمون:** آپ کا سب سے کمزور مضمون <span class='ai-danger'>'{subj}'</span> (گریڈ: {grade}) ہے۔",
+            aiImprove: "💡 **مشورہ:** اگر آپ '{subj}' میں 4.0 لے لیں، تو آپ کا CGPA چھلانگ لگا کر <span class='ai-highlight'>{newCgpa}</span> ہو جائے گا۔",
+            aiPredict: "🔮 **مستقبل کی پیشنگوئی:** اگر یہی رفتار رہی تو اگلے سیمسٹر میں آپ کا عین ممکنہ CGPA <span class='ai-highlight'>{x}</span> ہو جائے گا۔",
+            aiHonorsHigh: "🎖️ **میڈل چانس:** شاندار کارکردگی! گولڈ میڈل یا ہائی آنرز کے چانسز بہت زیادہ ہیں۔",
+            aiHonorsGood: "🎖️ **آنرز چانس:** آپ آنرز کے ساتھ ڈگری مکمل کرنے کے قریب ہیں۔",
+            aiDiffHigh: "🔥 **مشکل / بوجھ:** آپ نے {c}+ کریڈٹس اٹھائے ہوئے ہیں جو کہ کافی ہیوی لوڈ ہے۔ ٹائم مینج کریں۔",
+            aiStudy: "⏱️ **سٹڈی روٹین:** اپنے موجودہ مضامین کو پاس کرنے کے لیے ہفتے میں کم از کم <span class='ai-highlight'>{min} سے {max} گھنٹے</span> خود پڑھائی کریں۔",
+            aiGrad: "🎓 **گریجویشن کا وقت:** آپ کی موجودہ رفتار کے حساب سے ڈگری مکمل ہونے میں <span class='ai-highlight'>{x} سیمسٹرز</span> مزید لگیں گے۔",
+            btnCancel: "منسوخ کریں", btnConfirm: "تصدیق کریں", btnMoveUp: "اوپر لے جائیں", btnMoveDown: "نیچے لے جائیں", btnDuplicate: "سیمسٹر کاپی کریں",
+
+            gradingTitle: "گریڈنگ اسکیل", gradingHint: "اپنی یونیورسٹی کا مارکس سے جی پی اے اسکیل منتخب کریں، یا اپنا بنائیں۔ اس سے صرف نئے گریڈ آپشنز کے لیبل بدلیں گے — پہلے سے منتخب گریڈز نہیں بدلیں گے۔",
+            presetLabel: "پریسیٹ", presetLinear: "لینیئر (مارکس پر مبنی، ڈیفالٹ)", presetHec: "HEC سٹینڈرڈ (4.0 اسکیل)", presetSimple: "سادہ 4-درجاتی", presetCustom: "کسٹم",
+            linearNote: "یہ پریسیٹ زیادہ تر پاکستانی جامعات کا فارمولا استعمال کرتا ہے: 50% سے کم = 0.0، 50%–79% کے درمیان 1.0 سے 3.9 تک لینیئر اضافہ، 80%+ = 4.0۔ لیٹر گریڈ بینڈز کے لیے دوسرا پریسیٹ منتخب کریں۔",
+            colMin: "کم از کم %", colMax: "زیادہ سے زیادہ %", colLetter: "لیٹر", colGP: "جی پی اے",
+            btnAddBand: "+ نیا بینڈ شامل کریں", btnResetScale: "ڈیفالٹ پر واپس جائیں", btnSaveScale: "اسکیل محفوظ کریں",
+            toastScaleSaved: "گریڈنگ اسکیل محفوظ ہو گئی۔", toastScaleInvalid: "براہ کرم اپنے بینڈز چیک کریں — ہر بینڈ کے لیے درست کم/زیادہ % اور 0.0 سے 4.0 کے درمیان جی پی اے ضروری ہے۔", toastScaleReset: "گریڈنگ اسکیل ڈیفالٹ پر بحال ہو گئی۔"
+        },
+        ps: {
+            titlePrefix: "د جي پي اې شمېرونکی -", credentials: "نمل • د کمپیوټر ساینس محصل",
+            btnAddSem: "+ نوی سمسټر", btnReset: "ټول معلومات ړنګ کړئ", btnAnalyzeAll: "خپله نتیجه وګورئ",
+            lblCoreStats: "د نتیجې خلاصه", lblCGPA: "CGPA", lblHigh: "لوړ SGPA", lblLow: "ټیټ SGPA", lblAvg: "اوسط SGPA",
+            lblAttempt: "ټول کریډیټ اورز", lblPass: "پاس شوي", lblFail: "پاتې شوي", lblRem: "پاتې", lblGradProg: "د ډیګرۍ پرمختګ",
+            trendTitle: "د جي پي اې ګراف", distTitle: "د ګریډونو ویش",
+            targetTitle: "د ټارګټ کیلکولیټر", targetHint: "د ښې مشورې لپاره خپل ټارګټ ولیکئ.", btnTarget: "ټارګټ وګورئ",
+            semTitle: "سمسټر", btnAddCourse: "+ مضمون ولیکئ", lblSGPA: "SGPA",
+            placeholderCourse: "د مضمون نوم (لکه OOP)", gradeSelect: "ګریډ وټاکئ", creditSelect: "کریډیټ اورز", marksUnit: "نمبرې", marksLessThan50: "50 نمبرو څخه کم", marks80Plus: "80 نمبرې یا زیات",
+            alertEmpty: "لږ تر لږه د یوه مضمون معلومات ولیکئ.", alertReset: "ایا غواړئ ټول معلومات ړنګ کړئ؟", alertResetSem: "ایا غواړئ دا سمسټر ړنګ کړئ؟",
+            tgtErr: "خپل هدف او کریډیټ اورز ولیکئ.", tgtImp: "⚠️ دا ناممکنه ده. تاسو له 4.0 نه زیات SGPA ته اړتیا لرئ.", tgtSafe: "✅ تاسو خوندي یاست! که فیل هم شئ، CGPA به مو نه ښکته کیږي.", tgtReq: "🧠 مشوره: تاسو دومره SGPA ته اړتیا لرئ:",
+
+            aiTitle: "🧠 د اې آی سلاکار", aiNoData: "د اې آی مشورو لپاره نور مضامین اضافه کړئ.",
+            aiDrop: "📉 **خبرداری:** ستاسو SGPA تېر سمسټر کې <span class='ai-danger'>{x} کمه شوې ده</span>.",
+            aiRise: "📈 **پرمختګ:** شاباس! ستاسو SGPA تېر سمسټر کې <span class='ai-highlight'>{x} ښه شوې ده</span>.",
+            aiPatUp: "🚀 **پیټرن:** ستاسو کارکردګي په تېرو 3 سمسټرونو کې پرله پسې ښه کیږي. ډیر ښه!",
+            aiPatDown: "⚠️ **خطر (پیټرن):** ستاسو نمرې پرله پسې کمیږي. د مطالعې طریقه مو بدله کړئ.",
+            aiRiskCgpa: "🚨 **لوړ خطر:** ستاسو CGPA له 2.0 نه کم دی. ډیر محنت ته اړتیا لرئ.",
+            aiRiskFail: "⚠️ **خطر:** ستاسو <span class='ai-danger'>{n} مضامین فیل دي</span>. لومړی دا پاس کړئ.",
+            aiWeakest: "🎯 **کمزوری مضمون:** ستاسو تر ټولو کمزوری مضمون <span class='ai-danger'>'{subj}'</span> (ګریډ: {grade}) دی.",
+            aiImprove: "💡 **مشوره:** اگر په '{subj}' کې 4.0 واخلئ، CGPA به مو <span class='ai-highlight'>{newCgpa}</span> ته لوړه شي.",
+            aiPredict: "🔮 **راتلونکی:** په دې رفتار سره به راتلونکي سمسټر کې ستاسو CGPA شاوخوا <span class='ai-highlight'>{x}</span> وي.",
+            aiHonorsHigh: "🎖️ **ویاړ:** ډیر ښه! د ګولډ میډال یا عالي ویاړونو سره د فراغت چانس ډیر دی.",
+            aiHonorsGood: "🎖️ **ویاړ:** تاسو د افتخار سره د ډیګرۍ بشپړولو ته نږدې یاست.",
+            aiDiffHigh: "🔥 **مشکل / بوج:** تاسو ډیر کریډیټونه ({c}+) اخیستي دي. خپل وخت تنظیم کړئ.",
+            aiStudy: "⏱️ **د مطالعې مهال ویش:** خپلو اوسنیو مضامینو لپاره په اونۍ کې <span class='ai-highlight'>{min} تر {max} ساعته</span> پخپله مطالعه وکړئ.",
+            aiGrad: "🎓 **د فراغت وخت:** په دې رفتار سره، ستاسو ډیګري به په نورو <span class='ai-highlight'>{x} سمسټرونو</span> کې بشپړه شي.",
+            btnCancel: "لغوه کول", btnConfirm: "تایید", btnMoveUp: "پورته یوسئ", btnMoveDown: "ښکته یوسئ", btnDuplicate: "سمسټر کاپي کړئ",
+
+            gradingTitle: "د ګریډنګ سکیل", gradingHint: "د خپلې پوهنتون نمرو نه جي پي اې سکیل غوره کړئ، یا خپل جوړ کړئ. دا یوازې د نویو ګریډ انتخابونو لیبل بدلوي — مخکې ټاکل شوي ګریډونه به نه بدلیږي.",
+            presetLabel: "پریسیټ", presetLinear: "لینیر (د نمرو پر بنسټ، ډیفالټ)", presetHec: "HEC معیاري (4.0 سکیل)", presetSimple: "ساده 4-درجې", presetCustom: "دلخواه",
+            linearNote: "دا پریسیټ د ډیرو پاکستاني پوهنتونونو فورمول کاروي: 50%  نه کم = 0.0، 50%–79% ترمنځ 1.0 نه 3.9 پورې لینیر زیاتوالی، 80%+ = 4.0۔ د لیټر ګریډ بینډونو لپاره بل پریسیټ غوره کړئ.",
+            colMin: "لږ تر لږه %", colMax: "ډیر تر ډیره %", colLetter: "لیټر", colGP: "جي پي اې",
+            btnAddBand: "+ نوی بینډ اضافه کړئ", btnResetScale: "ډیفالټ ته بیرته", btnSaveScale: "سکیل خوندي کړئ",
+            toastScaleSaved: "د ګریډنګ سکیل خوندي شو.", toastScaleInvalid: "مهرباني وکړئ خپل بینډونه وګورئ — هر بینډ ته سم لږ/ډیر % او د 0.0 نه 4.0 پورې جي پي اې اړین دی.", toastScaleReset: "د ګریډنګ سکیل ډیفالټ ته بیرته شو."
+        }
+    };
+
+    let currentLang = 'en';
+    let trendChartIns, distChartIns;
+
+    /* ---------------- THEME ---------------- */
+    function getCSSVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = theme === 'dark' ? '🌙' : '☀️';
+        localStorage.setItem('zia_theme_v1', theme);
+    }
+
+    function initTheme() {
+        applyTheme(localStorage.getItem('zia_theme_v1') || 'dark');
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+        if (typeof Chart !== 'undefined') Chart.defaults.color = getCSSVar('--text-muted');
+        if (document.getElementById('dashboard').style.display === 'block') calculateEngine(true);
+    }
+
+    /* ---------------- TOASTS ---------------- */
+    function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.textContent = msg;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3200);
+    }
+
+    /* ---------------- CUSTOM CONFIRM MODAL ---------------- */
+    function customConfirm(message) {
+        return new Promise((resolve) => {
+            const overlay = document.getElementById('modalOverlay');
+            const confirmBtn = document.getElementById('modalConfirm');
+            const cancelBtn = document.getElementById('modalCancel');
+            document.getElementById('modalMessage').textContent = message;
+            confirmBtn.textContent = dict[currentLang].btnConfirm;
+            cancelBtn.textContent = dict[currentLang].btnCancel;
+            overlay.style.display = 'flex';
+
+            const cleanup = (result) => {
+                overlay.style.display = 'none';
+                confirmBtn.removeEventListener('click', onConfirm);
+                cancelBtn.removeEventListener('click', onCancel);
+                resolve(result);
+            };
+            const onConfirm = () => cleanup(true);
+            const onCancel = () => cleanup(false);
+            confirmBtn.addEventListener('click', onConfirm);
+            cancelBtn.addEventListener('click', onCancel);
+        });
+    }
+
+    /* ---------------- LANGUAGE ---------------- */
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.body.setAttribute('dir', (lang === 'ur' || lang === 'ps') ? 'rtl' : 'ltr');
+        document.body.setAttribute('data-lang', lang);
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(`btn-${lang}`).classList.add('active');
+
+        document.querySelectorAll('[data-i18n]').forEach(el => { if(dict[lang][el.getAttribute('data-i18n')]) el.innerHTML = dict[lang][el.getAttribute('data-i18n')]; });
+
+        updateSemesterNumbers();
+
+        document.querySelectorAll('.semester-block').forEach((block) => {
+            block.querySelector('.btn-add-course').innerText = dict[lang].btnAddCourse;
+            const upBtn = block.querySelector('.btn-move-up'); if (upBtn) upBtn.title = dict[lang].btnMoveUp;
+            const downBtn = block.querySelector('.btn-move-down'); if (downBtn) downBtn.title = dict[lang].btnMoveDown;
+            const dupBtn = block.querySelector('.btn-dup'); if (dupBtn) dupBtn.title = dict[lang].btnDuplicate;
+            block.querySelectorAll('.course-row').forEach(row => {
+                row.querySelector('.c-name').placeholder = dict[lang].placeholderCourse;
+                const gSel = row.querySelector('.c-grade'); const val = gSel.value;
+                const div = document.createElement('div'); div.innerHTML = createGradeDropdown(val);
+                row.replaceChild(div.firstChild, gSel);
+                row.querySelector('.c-credits').options[0].innerText = dict[lang].creditSelect;
+            });
+        });
+
+        document.getElementById('targetGPA').placeholder = lang === 'en' ? "Target CGPA" : (lang === 'ur' ? "ٹارگٹ CGPA" : "ټارګټ CGPA");
+        document.getElementById('futureCredits').placeholder = lang === 'en' ? "Future Credits" : (lang === 'ur' ? "مزید کریڈٹس" : "نور کریډیټونه");
+
+        calculateLiveSGPAs();
+        if(document.getElementById('dashboard').style.display === 'block') calculateEngine(true);
+    }
+
+    /* ---------------- GRADING SCALE ENGINE ---------------- */
+    const GRADING_PRESETS = {
+        hec: [
+            { min: 85, max: 100, letter: 'A', gp: 4.0 },
+            { min: 80, max: 84.99, letter: 'A-', gp: 3.7 },
+            { min: 75, max: 79.99, letter: 'B+', gp: 3.3 },
+            { min: 70, max: 74.99, letter: 'B', gp: 3.0 },
+            { min: 65, max: 69.99, letter: 'B-', gp: 2.7 },
+            { min: 60, max: 64.99, letter: 'C+', gp: 2.3 },
+            { min: 55, max: 59.99, letter: 'C', gp: 2.0 },
+            { min: 50, max: 54.99, letter: 'C-', gp: 1.7 },
+            { min: 0, max: 49.99, letter: 'F', gp: 0.0 }
+        ],
+        simple: [
+            { min: 90, max: 100, letter: 'A+', gp: 4.0 },
+            { min: 80, max: 89.99, letter: 'A', gp: 4.0 },
+            { min: 70, max: 79.99, letter: 'B+', gp: 3.5 },
+            { min: 60, max: 69.99, letter: 'B', gp: 3.0 },
+            { min: 50, max: 59.99, letter: 'C', gp: 2.0 },
+            { min: 40, max: 49.99, letter: 'D', gp: 1.0 },
+            { min: 0, max: 39.99, letter: 'F', gp: 0.0 }
+        ]
+    };
+
+    let gradingScale = { presetId: 'linear', bands: [] };
+    let workingBands = [];
+
+    function loadGradingScale() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('zia_grading_scale_v1'));
+            if (saved && saved.presetId) gradingScale = saved;
+        } catch (e) { /* corrupted or absent — fall back to default linear scale */ }
+    }
+
+    function saveGradingScaleToStorage() {
+        localStorage.setItem('zia_grading_scale_v1', JSON.stringify(gradingScale));
+    }
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    /* Builds the <select> for a course row's grade, based on the active grading scale */
+    function createGradeDropdown(selected = "") {
+        const l = dict[currentLang];
+        let h = `<select class="c-grade" required aria-label="Select Grade"><option value="" disabled ${selected===""?"selected":""}>${l.gradeSelect}</option>`;
+
+        if (gradingScale.presetId === 'linear' || !gradingScale.bands || gradingScale.bands.length === 0) {
+            h += `<option value="0.0" ${selected==="0.0"?"selected":""}>0.0 (${l.marksLessThan50})</option>`;
+            for (let i = 10; i <= 39; i++) h += `<option value="${(i/10).toFixed(1)}" ${selected===(i/10).toFixed(1)?"selected":""}>${(i/10).toFixed(1)} (${i-10+50} ${l.marksUnit})</option>`;
+            h += `<option value="4.0" ${selected==="4.0"?"selected":""}>4.0 (${l.marks80Plus})</option>`;
+        } else {
+            const bands = [...gradingScale.bands].sort((a, b) => b.min - a.min);
+            bands.forEach(b => {
+                const val = b.gp.toFixed(1);
+                const isSel = selected === val || parseFloat(selected) === b.gp;
+                h += `<option value="${val}" ${isSel?"selected":""}>${escapeHtml(b.letter)} (${b.min}–${b.max}%) — ${val}</option>`;
+            });
+        }
+        return h + `</select>`;
+    }
+
+    function openGradingSettings() {
+        workingBands = gradingScale.bands && gradingScale.bands.length ? JSON.parse(JSON.stringify(gradingScale.bands)) : JSON.parse(JSON.stringify(GRADING_PRESETS.hec));
+        document.getElementById('gradingPresetSelect').value = gradingScale.presetId;
+        renderGradingModalState();
+        document.getElementById('gradingModalOverlay').style.display = 'flex';
+    }
+
+    function closeGradingSettings() {
+        document.getElementById('gradingModalOverlay').style.display = 'none';
+    }
+
+    function renderGradingModalState() {
+        const presetId = document.getElementById('gradingPresetSelect').value;
+        const isLinear = presetId === 'linear';
+        document.getElementById('linearNote').style.display = isLinear ? 'block' : 'none';
+        document.getElementById('bandTableWrap').style.display = isLinear ? 'none' : 'block';
+        if (!isLinear) renderBandRows();
+    }
+
+    function onGradingPresetChange(presetId) {
+        if (presetId === 'hec' || presetId === 'simple') {
+            workingBands = JSON.parse(JSON.stringify(GRADING_PRESETS[presetId]));
+        }
+        // 'custom' keeps whatever is currently in workingBands so users can tweak a preset into their own
+        renderGradingModalState();
+    }
+
+    function renderBandRows() {
+        const wrap = document.getElementById('bandRows');
+        wrap.innerHTML = '';
+        workingBands.forEach((b, idx) => {
+            const row = document.createElement('div');
+            row.className = 'band-row';
+            row.dataset.idx = idx;
+            row.innerHTML = `
+                <input type="number" class="band-min" step="0.1" value="${b.min}" aria-label="Minimum percent">
+                <input type="number" class="band-max" step="0.1" value="${b.max}" aria-label="Maximum percent">
+                <input type="text" class="band-letter" value="${escapeHtml(b.letter)}" aria-label="Letter grade">
+                <input type="number" class="band-gp" step="0.1" min="0" max="4" value="${b.gp}" aria-label="Grade point">
+                <button type="button" class="band-remove" onclick="removeBandRow(${idx})" aria-label="Remove band">✕</button>
+            `;
+            wrap.appendChild(row);
+        });
+    }
+
+    function markCustom() {
+        document.getElementById('gradingPresetSelect').value = 'custom';
+    }
+
+    document.addEventListener('input', (e) => {
+        if (e.target.closest && e.target.closest('#bandRows')) markCustom();
+    });
+
+    function addBandRow() {
+        workingBands.push({ min: 0, max: 0, letter: '', gp: 0 });
+        markCustom();
+        renderBandRows();
+    }
+
+    function removeBandRow(idx) {
+        workingBands.splice(idx, 1);
+        markCustom();
+        renderBandRows();
+    }
+
+    function collectBandsFromForm() {
+        const rows = document.querySelectorAll('#bandRows .band-row');
+        const bands = [];
+        rows.forEach(r => {
+            bands.push({
+                min: parseFloat(r.querySelector('.band-min').value),
+                max: parseFloat(r.querySelector('.band-max').value),
+                letter: r.querySelector('.band-letter').value.trim() || '—',
+                gp: parseFloat(r.querySelector('.band-gp').value)
+            });
+        });
+        return bands;
+    }
+
+    function validateBands(bands) {
+        if (!bands.length) return false;
+        return bands.every(b => !isNaN(b.min) && !isNaN(b.max) && !isNaN(b.gp) && b.min < b.max && b.gp >= 0 && b.gp <= 4.0);
+    }
+
+    function saveGradingSettings() {
+        const presetId = document.getElementById('gradingPresetSelect').value;
+        if (presetId === 'linear') {
+            gradingScale = { presetId: 'linear', bands: [] };
+        } else {
+            const bands = presetId === 'custom' ? collectBandsFromForm() : GRADING_PRESETS[presetId];
+            if (!validateBands(bands)) { showToast(dict[currentLang].toastScaleInvalid, 'error'); return; }
+            gradingScale = { presetId, bands: bands.sort((a, b) => b.min - a.min) };
+        }
+        saveGradingScaleToStorage();
+        refreshAllGradeDropdowns();
+        closeGradingSettings();
+        showToast(dict[currentLang].toastScaleSaved, 'success');
+    }
+
+    function resetGradingToDefault() {
+        gradingScale = { presetId: 'linear', bands: [] };
+        saveGradingScaleToStorage();
+        refreshAllGradeDropdowns();
+        closeGradingSettings();
+        showToast(dict[currentLang].toastScaleReset, 'success');
+    }
+
+    /* Rebuilds every existing grade <select> in place, preserving each row's chosen GPA value */
+    function refreshAllGradeDropdowns() {
+        document.querySelectorAll('.course-row').forEach(row => {
+            const gSel = row.querySelector('.c-grade');
+            const val = gSel.value;
+            const div = document.createElement('div');
+            div.innerHTML = createGradeDropdown(val);
+            row.replaceChild(div.firstChild, gSel);
+        });
+        calculateLiveSGPAs();
+        if (document.getElementById('dashboard').style.display === 'block') calculateEngine(true);
+    }
+
+    function createCreditDropdown(selected = "") {
+        let h = `<select class="c-credits" required aria-label="Select Credits"><option value="" disabled ${selected===""?"selected":""}>${dict[currentLang].creditSelect}</option>`;
+        for (let i = 1; i <= 20; i++) h += `<option value="${i}" ${selected==i?"selected":""}>${i}</option>`; return h + `</select>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        initTheme();
+        loadGradingScale();
+        if (typeof Chart !== 'undefined') { Chart.defaults.color = getCSSVar('--text-muted'); Chart.defaults.font.family = "'Inter', sans-serif"; }
+        loadFromStorage();
+    });
+
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('scrollTopBtn');
+        if (btn) btn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+    });
+
+    // Uses textContent to securely keep structural layout elements untouched
+    function updateSemesterNumbers() {
+        document.querySelectorAll('.semester-block').forEach((block, index) => {
+            block.querySelector('.semester-header h2').textContent = `${dict[currentLang].semTitle} ${index + 1}`;
+        });
+    }
+
+    /* Live performance processor mapping individual semester calculations dynamically */
+    function calculateLiveSGPAs() {
+        document.querySelectorAll('.semester-block').forEach(block => {
+            const id = block.id.replace('sem-block-', '');
+            let sPts = 0, sCreds = 0;
+            block.querySelectorAll('.course-row').forEach(r => {
+                const g = parseFloat(r.querySelector('.c-grade').value), c = parseFloat(r.querySelector('.c-credits').value);
+                if(!isNaN(g) && !isNaN(c)) { sPts += (g*c); sCreds += c; }
+            });
+            const badge = document.getElementById(`sgpa-display-${id}`);
+            if(badge) {
+                const localizedLabel = dict[currentLang].lblSGPA || "SGPA";
+                badge.classList.remove('badge-warn', 'badge-danger');
+                if(sCreds > 0) {
+                    const sgpaVal = sPts / sCreds;
+                    badge.innerText = `${localizedLabel}: ${sgpaVal.toFixed(2)}`;
+                    badge.classList.add('active');
+                    if (sgpaVal < 2.0) badge.classList.add('badge-danger');
+                    else if (sgpaVal < 2.5) badge.classList.add('badge-warn');
+                } else {
+                    badge.innerText = `${localizedLabel}: 0.00`;
+                    badge.classList.remove('active');
+                }
+            }
+        });
+    }
+
+    function updateMoveButtonStates() {
+        const blocks = document.querySelectorAll('.semester-block');
+        blocks.forEach((block, idx) => {
+            const up = block.querySelector('.btn-move-up');
+            const down = block.querySelector('.btn-move-down');
+            if (up) up.disabled = (idx === 0);
+            if (down) down.disabled = (idx === blocks.length - 1);
+        });
+    }
+
+    /* ---------------- SEMESTER BLOCK BUILDER (shared by add/load/duplicate) ---------------- */
+    function createSemesterBlockElement(id) {
+        const div = document.createElement('div'); div.className = 'semester-block'; div.id = `sem-block-${id}`;
+        div.innerHTML = `
+            <div class="semester-header">
+                <h2>${dict[currentLang].semTitle}</h2>
+                <span class="sem-sgpa-badge" id="sgpa-display-${id}">${dict[currentLang].lblSGPA}: 0.00</span>
+                <div class="sem-actions">
+                    <button type="button" class="btn-icon btn-move-up" onclick="moveSemester('${id}', -1)" title="${dict[currentLang].btnMoveUp}" aria-label="Move semester up">↑</button>
+                    <button type="button" class="btn-icon btn-move-down" onclick="moveSemester('${id}', 1)" title="${dict[currentLang].btnMoveDown}" aria-label="Move semester down">↓</button>
+                    <button type="button" class="btn-icon btn-dup" onclick="duplicateSemester('${id}')" title="${dict[currentLang].btnDuplicate}" aria-label="Duplicate semester">⧉</button>
+                    <button type="button" class="btn-delete-sem" onclick="removeSemester('${id}')" title="Delete Semester" aria-label="Delete Semester">🗑️</button>
+                </div>
+            </div>
+            <div id="course-list-${id}"></div>
+            <button class="btn-add-course" onclick="addCourseRow('${id}')">${dict[currentLang].btnAddCourse}</button>
+        `;
+        return div;
+    }
+
+    function addSemester() {
+        const id = Date.now();
+        const div = createSemesterBlockElement(id);
+        document.getElementById('semesters-container').appendChild(div);
+        addCourseRow(id); updateSemesterNumbers(); saveToStorage(); calculateLiveSGPAs();
+    }
+
+    async function removeSemester(id) {
+        const ok = await customConfirm(dict[currentLang].alertResetSem);
+        if (!ok) return;
+        const el = document.getElementById(`sem-block-${id}`);
+        if (el) el.remove(); updateSemesterNumbers(); saveToStorage();
+        if(document.getElementById('dashboard').style.display === 'block') {
+            if(document.querySelectorAll('.semester-block').length === 0) document.getElementById('dashboard').style.display = 'none';
+            else calculateEngine(true);
+        }
+        calculateLiveSGPAs();
+    }
+
+    function moveSemester(id, direction) {
+        const block = document.getElementById(`sem-block-${id}`);
+        if (!block) return;
+        if (direction === -1 && block.previousElementSibling) {
+            block.parentNode.insertBefore(block, block.previousElementSibling);
+        } else if (direction === 1 && block.nextElementSibling) {
+            block.parentNode.insertBefore(block.nextElementSibling, block);
+        }
+        updateSemesterNumbers(); saveToStorage(); calculateLiveSGPAs();
+        if(document.getElementById('dashboard').style.display === 'block') calculateEngine(true);
+    }
+
+    function duplicateSemester(id) {
+        const block = document.getElementById(`sem-block-${id}`);
+        if (!block) return;
+        const courses = [];
+        block.querySelectorAll('.course-row').forEach(r => courses.push({
+            name: r.querySelector('.c-name').value,
+            grade: r.querySelector('.c-grade').value,
+            credits: r.querySelector('.c-credits').value
+        }));
+        const newId = Date.now();
+        const newBlock = createSemesterBlockElement(newId);
+        block.insertAdjacentElement('afterend', newBlock);
+        if (courses.length) courses.forEach(c => addCourseRow(newId, c.name, c.grade, c.credits));
+        else addCourseRow(newId);
+        updateSemesterNumbers(); saveToStorage(); calculateLiveSGPAs();
+        showToast(dict[currentLang].toastDuplicated, 'success');
+    }
+
+
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[char]));
+    }
+
+    function addCourseRow(id, n="", g="", c="") {
+        const div = document.createElement('div'); div.className = 'course-row';
+        div.innerHTML = `<input type="text" placeholder="${dict[currentLang].placeholderCourse}" class="c-name" value="${escapeHTML(n)}" aria-label="Subject Name">${createGradeDropdown(g)}${createCreditDropdown(c)}<button class="btn-remove" onclick="this.parentElement.remove(); saveToStorage(); calculateLiveSGPAs();" aria-label="Remove Subject">✕</button>`;
+        document.getElementById(`course-list-${id}`).appendChild(div); saveToStorage(); calculateLiveSGPAs();
+    }
+
+    let saveTimeout = null;
+    function debounceSave() { clearTimeout(saveTimeout); saveTimeout = setTimeout(saveToStorage, 400); }
+
+    function saveToStorage() {
+        const data = []; document.querySelectorAll('.semester-block').forEach(b => {
+            const courses = []; b.querySelectorAll('.course-row').forEach(r => courses.push({ name: r.querySelector('.c-name').value, grade: r.querySelector('.c-grade').value, credits: r.querySelector('.c-credits').value }));
+            data.push({ id: b.id.replace('sem-block-',''), courses });
+        });
+        localStorage.setItem('zia_gpa_engine_v13', JSON.stringify(data));
+        localStorage.setItem('zia_deg_creds_v13', document.getElementById('degreeTotalCredits').value);
+    }
+
+    /* Shared renderer used by loadFromStorage() */
+    function renderSemestersFromData(saved) {
+        document.getElementById('semesters-container').innerHTML = '';
+        if (saved && saved.length > 0) {
+            saved.forEach((s) => {
+                const id = s.id || (Date.now() + Math.random());
+                const b = createSemesterBlockElement(id);
+                document.getElementById('semesters-container').appendChild(b);
+                (s.courses || []).forEach(c => addCourseRow(id, c.name, c.grade, c.credits));
+                if (!(s.courses && s.courses.length)) addCourseRow(id);
+            });
+        } else {
+            addSemester();
+        }
+        updateSemesterNumbers();
+        calculateLiveSGPAs();
+    }
+
+    function loadFromStorage() {
+        const savedCreds = localStorage.getItem('zia_deg_creds_v13');
+        if (savedCreds) document.getElementById('degreeTotalCredits').value = savedCreds;
+        let saved = [];
+        try {
+            saved = JSON.parse(localStorage.getItem('zia_gpa_engine_v13') || '[]');
+            if (!Array.isArray(saved)) saved = [];
+        } catch (error) {
+            console.warn('Saved GPA data could not be read; starting with an empty semester.', error);
+            localStorage.removeItem('zia_gpa_engine_v13');
+            showToast('Saved data was damaged. A fresh semester has been opened.', 'error');
+        }
+        renderSemestersFromData(saved);
+    }
+
+    async function clearData() {
+        const ok = await customConfirm(dict[currentLang].alertReset);
+        if (!ok) return;
+        localStorage.removeItem('zia_gpa_engine_v13');
+        document.getElementById('semesters-container').innerHTML = '';
+        document.getElementById('dashboard').style.display = 'none';
+        addSemester();
+        showToast(dict[currentLang].toastCleared, 'success');
+    }
+
+    function calculateEngine(skipAnim = false) {
+        let globalPts = 0, globalCreds = 0, passedCreds = 0, failedCreds = 0;
+        let sgpas = [], cgpas = [], labels = [], allCourses = [];
+        let latestSemCreds = 0;
+
+        document.querySelectorAll('.semester-block').forEach((block, idx) => {
+            let sPts = 0, sCreds = 0;
+            block.querySelectorAll('.course-row').forEach(r => {
+                const n = r.querySelector('.c-name').value || "Subject", g = parseFloat(r.querySelector('.c-grade').value), c = parseFloat(r.querySelector('.c-credits').value);
+                if(!isNaN(g) && !isNaN(c)) {
+                    sPts += (g*c); sCreds += c; allCourses.push({name:n, grade:g, sem:idx+1, credits:c});
+                    if(g > 0) passedCreds += c; else failedCreds += c;
+                }
+            });
+            if(sCreds > 0) {
+                globalPts += sPts; globalCreds += sCreds;
+                const sgpa = sPts / sCreds; const cgpa = globalPts / globalCreds;
+                sgpas.push(sgpa); cgpas.push(cgpa); labels.push(`S${idx+1}`);
+                latestSemCreds = sCreds;
+            }
+        });
+
+        if (globalCreds === 0) { showToast(dict[currentLang].alertEmpty, 'error'); return; }
+        saveToStorage();
+
+        const finalCGPA = globalPts / globalCreds;
+        window.cgpaStats = { pts: globalPts, creds: globalCreds, val: finalCGPA };
+
+        document.getElementById('statCGPA').innerText = finalCGPA.toFixed(2);
+        document.getElementById('statHigh').innerText = Math.max(...sgpas).toFixed(2);
+        document.getElementById('statLow').innerText = Math.min(...sgpas).toFixed(2);
+        document.getElementById('statAvg').innerText = (sgpas.reduce((a,b)=>a+b,0)/sgpas.length).toFixed(2);
+
+        document.getElementById('credAttempt').innerText = globalCreds;
+        document.getElementById('credPass').innerText = passedCreds;
+        document.getElementById('credFail').innerText = failedCreds;
+
+        const reqDegCreds = parseFloat(document.getElementById('degreeTotalCredits').value) || 130;
+        const rem = Math.max(0, reqDegCreds - passedCreds);
+        document.getElementById('credRem').innerText = rem;
+        const gradP = Math.min(100, (passedCreds/reqDegCreds)*100);
+        document.getElementById('gradPerc').innerText = `${Math.round(gradP)}%`;
+        setTimeout(() => document.getElementById('gradBar').style.width = `${gradP}%`, 100);
+
+        document.getElementById('dashboard').style.display = 'block';
+
+        if (typeof Chart !== 'undefined') {
+            renderTrendChart(labels, sgpas, cgpas);
+            renderDistributionChart(allCourses);
+        } else {
+            showToast('Charts are unavailable while the chart library is offline. Your GPA calculations are still working.', 'error');
+        }
+
+        generateAI(sgpas, allCourses, {
+            cgpa: finalCGPA, passedCreds: passedCreds, reqDegCreds: reqDegCreds, latestSemCreds: latestSemCreds
+        });
+    }
+
+    function renderTrendChart(labels, sgpas, cgpas) {
+        if(trendChartIns) trendChartIns.destroy();
+        trendChartIns = new Chart(document.getElementById('trendChart'), {
+            type: 'line', data: { labels, datasets: [
+                { label: 'SGPA', data: sgpas, borderColor: getCSSVar('--accent-secondary'), backgroundColor: 'rgba(112,0,255,0.1)', borderWidth: 2, tension: 0.4, fill: true },
+                { label: 'CGPA', data: cgpas, borderColor: getCSSVar('--accent'), borderWidth: 3, tension: 0.4, pointRadius: 4, pointBackgroundColor: getCSSVar('--accent') }
+            ]}, options: { animation: false, responsiveAnimationDuration: 0, maintainAspectRatio: false, normalized: true, elements: { line: { tension: 0 } }, scales: { y: { min: 0, max: 4 } } }
+        });
+    }
+
+    function renderDistributionChart(courses) {
+        const canvas = document.getElementById('distChart');
+        if (!canvas) return;
+        const buckets = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+        courses.forEach(c => {
+            if (c.grade >= 3.5) buckets.A++;
+            else if (c.grade >= 2.5) buckets.B++;
+            else if (c.grade >= 1.5) buckets.C++;
+            else if (c.grade > 0) buckets.D++;
+            else buckets.F++;
+        });
+        if (distChartIns) distChartIns.destroy();
+        distChartIns = new Chart(canvas, {
+            type: 'doughnut',
+            data: {
+                labels: ['A (3.5–4.0)', 'B (2.5–3.49)', 'C (1.5–2.49)', 'D (0.1–1.49)', 'F (0.0)'],
+                datasets: [{
+                    data: [buckets.A, buckets.B, buckets.C, buckets.D, buckets.F],
+                    backgroundColor: [getCSSVar('--success'), getCSSVar('--accent'), getCSSVar('--warning'), getCSSVar('--accent-secondary'), getCSSVar('--danger')],
+                    borderWidth: 0
+                }]
+            },
+            options: { animation: false, responsiveAnimationDuration: 0, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 10 } } } }
+        });
+    }
+
+    function generateAI(sgpas, courses, stats) {
+        const box = document.getElementById('aiInsightsBox'); box.innerHTML = '';
+        const l = dict[currentLang]; let ins = [];
+
+        if (sgpas.length > 1) {
+            const d = sgpas[sgpas.length-1] - sgpas[sgpas.length-2];
+            if(d <= -0.1) ins.push(l.aiDrop.replace('{x}', Math.abs(d).toFixed(2)));
+            else if(d >= 0.1) ins.push(l.aiRise.replace('{x}', d.toFixed(2)));
+        }
+
+        if (sgpas.length >= 3) {
+            const isUp = sgpas[sgpas.length-1] > sgpas[sgpas.length-2] && sgpas[sgpas.length-2] > sgpas[sgpas.length-3];
+            const isDown = sgpas[sgpas.length-1] < sgpas[sgpas.length-2] && sgpas[sgpas.length-2] < sgpas[sgpas.length-3];
+            if(isUp) ins.push(l.aiPatUp);
+            if(isDown) ins.push(l.aiPatDown);
+        }
+
+        if (stats.cgpa < 2.0) ins.push(l.aiRiskCgpa);
+        let fails = courses.filter(c => c.grade === 0.0);
+        if (fails.length > 0) ins.push(l.aiRiskFail.replace('{n}', fails.length));
+
+        let weak = null, minG = 5; courses.forEach(c => { if(c.grade > 0 && c.grade < minG) { minG = c.grade; weak = c; }});
+        if (weak) {
+            ins.push(l.aiWeakest.replace('{subj}', weak.name).replace('{grade}', weak.grade.toFixed(1)));
+            if(weak.grade < 4.0) {
+                const newC = (window.cgpaStats.pts + (4.0 - weak.grade)*weak.credits) / window.cgpaStats.creds;
+                ins.push(l.aiImprove.replace('{subj}', weak.name).replace('{newCgpa}', newC.toFixed(2)));
+            }
+        }
+
+        if (sgpas.length > 0 && stats.latestSemCreds > 0) {
+            let recentAvg = sgpas.slice(-2).reduce((a,b)=>a+b,0) / Math.min(2, sgpas.length);
+            let projPts = window.cgpaStats.pts + (recentAvg * stats.latestSemCreds);
+            let projCreds = window.cgpaStats.creds + stats.latestSemCreds;
+            let futCGPA = projPts / projCreds;
+            if(!isNaN(futCGPA)) ins.push(l.aiPredict.replace('{x}', futCGPA.toFixed(2)));
+        }
+
+        if (stats.cgpa >= 3.7) ins.push(l.aiHonorsHigh);
+        else if (stats.cgpa >= 3.5) ins.push(l.aiHonorsGood);
+
+        if (stats.latestSemCreds >= 18) ins.push(l.aiDiffHigh.replace('{c}', stats.latestSemCreds));
+        if (stats.latestSemCreds > 0) {
+            let minH = stats.latestSemCreds * 2; let maxH = stats.latestSemCreds * 3;
+            ins.push(l.aiStudy.replace('{min}', minH).replace('{max}', maxH));
+        }
+
+        if (stats.passedCreds > 0 && stats.reqDegCreds > stats.passedCreds && sgpas.length > 0) {
+            let avgCredsPerSem = stats.passedCreds / sgpas.length;
+            let semsLeft = Math.ceil((stats.reqDegCreds - stats.passedCreds) / avgCredsPerSem);
+            ins.push(l.aiGrad.replace('{x}', semsLeft));
+        }
+
+        box.innerHTML = ins.length ? ins.map(s => `<li>${s}</li>`).join('') : `<li>${l.aiNoData}</li>`;
+    }
+
+    function calculateTarget() {
+        const t = parseFloat(document.getElementById('targetGPA').value), f = parseFloat(document.getElementById('futureCredits').value), s = document.getElementById('smartSuggestion'), l = dict[currentLang];
+        if(!Number.isFinite(t) || !Number.isFinite(f) || !window.cgpaStats || t < 0 || t > 4 || f <= 0) {
+            s.innerText = l.tgtErr;
+            return;
+        }
+        const reqGPA = ((t * (window.cgpaStats.creds + f)) - window.cgpaStats.pts) / f;
+        if (reqGPA > 4.0) s.innerHTML = `<span style="color:var(--danger)">${l.tgtImp}</span>`; else if (reqGPA <= 0) s.innerHTML = `<span style="color:var(--success)">${l.tgtSafe}</span>`; else s.innerHTML = `<span style="color:var(--accent)">${l.tgtReq} <b>${reqGPA.toFixed(2)}</b>.</span>`;
+    }
+
+    // Listens across user typing behaviors to fire live per-semester data recalculations
+    document.getElementById('semesters-container').addEventListener('input', () => {
+        debounceSave();
+        calculateLiveSGPAs();
+    });
+    document.getElementById('semesters-container').addEventListener('change', () => {
+        saveToStorage();
+        calculateLiveSGPAs();
+    });
+</script>
+
+</body>
+</html>
